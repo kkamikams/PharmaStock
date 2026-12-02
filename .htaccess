@@ -1,0 +1,13 @@
+Options -Indexes
+
+RewriteEngine On
+
+# Redirect direct PHP requests to their extensionless canonical URL.
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.php(?:[\s?]) [NC]
+RewriteRule ^.+\.php$ /%1 [R=308,L,NE]
+
+# Resolve extensionless application routes to their PHP implementation.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+?)/?$ $1.php [L]
